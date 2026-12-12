@@ -1,17 +1,16 @@
 # ask-the-truck
 
 ## How it works
-1. When someone types a question on my truck page and click ask-btn, JavaScript uses fetch to send the POSt request to Render server (/chat).
-2. Render is the middleman (a proxy) that receives the POST/chat from truck page.
-3. The backend code reads the secret key on Render, attaches it to the request and sends it to Google Gemini API server.
-4. Gemini processes the prompt and send the full response back to the render server.
-5. Render sends the plain text back to the food truck page.
-6. JavaScript grabs that text and updates the HTML on the screen to be read.
+1. When a user click ask-btn, my `script.js` triggers the `askTruck` function.
+2. `script.js` sends a *fetch* with the question to the **proxy-key** server on Render.
+3. **Proxy-Key** add my Gemini Key and ask Gemini.
+4. **Gemini** receives the authenticated request and processes it.
+5. It returns the raw response **(JASON)** back to the proxy-key on Render.
+6. It then sends it back (clean and formatted) as the response to the *fetch* call.
+7. The answer is then displayed in the answer.
 
 ## Where the key is
-The key is inside the Render dashboard settings rather than in my code files. Render injects the real value into my app's memory only when the server is awake.
-It never gets saved to GitHub, live page, VS code, and NOT in the DevTools.
-I checked: searching this repo for "AIza" finds nothing.
+The key is store in my Proxy-Key on Render. It never gets saved to GitHub, live page, VS code, and NOT in the DevTools.
 
 ## Links
 - Live site: https://aprilburris.github.io/ask-the-truck/
